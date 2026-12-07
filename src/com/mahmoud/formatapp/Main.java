@@ -1,15 +1,18 @@
 package com.mahmoud.formatapp;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
+import android.widget.CheckedTextView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,10 +31,39 @@ public class Main extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        lvItems = findViewById(R.id.lvItems);
-        btnFormat = findViewById(R.id.btnFormat);
+        // بناء واجهة برمجياً بدون XML
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.WHITE);
+        root.setPadding(16, 16, 16, 16);
+
+        TextView title = new TextView(this);
+        title.setText("تطبيق فرمطة");
+        title.setTextSize(24);
+        title.setTextColor(Color.BLACK);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, 0, 0, 24);
+        root.addView(title);
+
+        lvItems = new ListView(this);
+        lvItems.setDividerHeight(1);
+        root.addView(lvItems, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0, 1.0f));
+
+        btnFormat = new Button(this);
+        btnFormat.setText("ابدأ الفرملة");
+        btnFormat.setTextColor(Color.WHITE);
+        btnFormat.setBackgroundColor(Color.parseColor("#3B82F6"));
+        btnFormat.setPadding(0, 16, 0, 16);
+        root.addView(btnFormat, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        setContentView(root, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
 
         items = new ArrayList<>();
         items.add(new FormatItem("ذاكرة التخزين المؤقت للنظام", "System Cache", 450, false));
@@ -118,24 +150,30 @@ public class Main extends Activity {
         @Override public long getItemId(int position) { return position; }
 
         @Override public View getView(int position, View convertView, ViewGroup parent) {
+            CheckedTextView ctv;
             if (convertView == null) {
-                convertView = activity.getLayoutInflater().inflate(android.R.layout.simple_list_item_multiple_choice, parent, false);
+                ctv = new CheckedTextView(activity);
+                ctv.setPadding(16, 16, 16, 16);
+                ctv.setTextSize(16);
+            } else {
+                ctv = (CheckedTextView) convertView;
             }
             FormatItem item = getItem(position);
-            TextView text = convertView.findViewById(android.R.id.text1);
-            text.setText(item.arabicName + "\n" + item.englishName + " • " + item.sizeKB + " KB");
-            text.setTextColor(activity.getResources().getColor(android.R.color.black));
-            ((android.widget.CheckedTextView) convertView).setChecked(item.selected);
+            ctv.setText(item.arabicName + "\n" + item.englishName + " • " + item.sizeKB + " KB");
+            ctv.setTextColor(Color.BLACK);
+            ctv.setChecked(item.selected);
             if (item.formatted) {
-                convertView.setBackgroundColor(activity.getResources().getColor(android.R.color.holo_green_light));
+                ctv.setBackgroundColor(Color.parseColor("#4CAF50"));
+                ctv.setTextColor(Color.WHITE);
             } else {
-                convertView.setBackgroundColor(activity.getResources().getColor(android.R.color.white));
+                ctv.setBackgroundColor(Color.WHITE);
+                ctv.setTextColor(Color.BLACK);
             }
-            convertView.setOnClickListener(v -> {
+            ctv.setOnClickListener(v -> {
                 item.selected = !item.selected;
-                ((android.widget.CheckedTextView) convertView).setChecked(item.selected);
+                ctv.setChecked(item.selected);
             });
-            return convertView;
+            return ctv;
         }
     }
 }
