@@ -32,7 +32,6 @@ public class Main extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // بناء واجهة برمجياً بدون XML
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.WHITE);
@@ -108,8 +107,9 @@ public class Main extends Activity {
                 }
                 item.formatted = true;
                 progress++;
+                final int p = progress;
                 mainHandler.post(() -> {
-                    dialog.setProgress(progress);
+                    dialog.setProgress(p);
                     adapter.notifyDataSetChanged();
                 });
             }
