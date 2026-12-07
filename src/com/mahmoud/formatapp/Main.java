@@ -32,6 +32,7 @@ public class Main extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // واجهة برمجية فقط — لا شيء يعمل تلقائياً عند الفتح
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Color.WHITE);
@@ -75,6 +76,7 @@ public class Main extends Activity {
         adapter = new FormatAdapter(this, items);
         lvItems.setAdapter(adapter);
 
+        // الفرملة تبدأ فقط عند الضغط على الزر — لا شيء تلقائي عند الفتح
         btnFormat.setOnClickListener(v -> {
             List<FormatItem> selected = new ArrayList<>();
             for (FormatItem item : items) {
