@@ -90,7 +90,7 @@ public class Main extends Activity {
     }
 
     private void startFormat(List<FormatItem> selected) {
-        ProgressDialog dialog = new ProgressDialog(this);
+        final ProgressDialog dialog = new ProgressDialog(this);
         dialog.setTitle("جاري الفرملة...");
         dialog.setMessage("لا تغلق التطبيق أثناء العملية");
         dialog.setCancelable(false);
